@@ -1,0 +1,1605 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+<base href="./">
+<title>Yeff_hur Studio | Chismes y Galería</title>
+<link rel="icon" href="27.jpeg" type="image/jpeg">
+<!-- Font Awesome 6 -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<!-- Hammer.js para gestos táctiles -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/hammer.js/2.0.8/hammer.min.js"></script>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        user-select: none;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    /* ========== TEMA CLARO (TikTok style) ========== */
+    :root {
+        --bg-body: #fafafa;
+        --text-primary: #121212;
+        --card-bg: #ffffff;
+        --card-border: #e6e6e6;
+        --header-border: #e6e6e6;
+        --badge-bg: #ffffffcc;
+        --badge-text: #161823;
+        --footer-floating-bg: rgba(255,255,255,0.95);
+        --footer-floating-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        --accent-color: #fe2c55;   /* Rojo TikTok */
+        --accent-hover: #e01e4a;
+    }
+
+    /* ========== TEMA OSCURO (TikTok dark mode) ========== */
+    body.dark {
+        --bg-body: #0a0a0a;
+        --text-primary: #ffffff;
+        --card-bg: #1c1c1e;
+        --card-border: #2c2c2e;
+        --header-border: #2c2c2e;
+        --badge-bg: #1c1c1ecc;
+        --badge-text: #c0c0c0;
+        --footer-floating-bg: rgba(28,28,30,0.95);
+        --footer-floating-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        --accent-color: #fe2c55;
+        --accent-hover: #e01e4a;
+    }
+
+    body {
+        background: var(--bg-body);
+        font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, 'Poppins', sans-serif;
+        color: var(--text-primary);
+        padding: 1.5rem 1.5rem 5rem 1.5rem;
+        min-height: 100vh;
+        transition: background 0.2s, color 0.2s;
+    }
+    body.modal-open {
+        overflow: hidden;
+    }
+
+    img, video {
+        -webkit-user-drag: none;
+        user-drag: none;
+        pointer-events: auto;
+    }
+
+    header {
+        max-width: 1300px;
+        margin: 0 auto 2rem auto;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        padding-bottom: 1rem;
+        border-bottom: 2px solid var(--header-border);
+    }
+
+    .logo-area {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        font-size: 1.6rem;
+        font-weight: 600;
+        letter-spacing: -0.3px;
+        color: var(--text-primary);
+    }
+    .logo-area i {
+        font-size: 2rem;
+        color: var(--accent-color);
+        background: rgba(254,44,85,0.1);
+        padding: 8px;
+        border-radius: 1rem;
+    }
+    .logo-area .page-logo {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid var(--accent-color);
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+        cursor: pointer;
+    }
+    .logo-area a {
+        color: var(--text-primary);
+        text-decoration: none;
+        border-bottom: 2px solid var(--accent-color);
+        transition: 0.2s;
+    }
+    .logo-area a:hover {
+        color: var(--accent-color);
+    }
+
+    .header-badge {
+        display: flex;
+        gap: 1.5rem;
+        font-size: 0.8rem;
+        background: var(--badge-bg);
+        backdrop-filter: blur(4px);
+        padding: 0.5rem 1.2rem;
+        border-radius: 2rem;
+        color: var(--badge-text);
+        font-weight: 500;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+    }
+    .header-badge span i {
+        margin-right: 0.4rem;
+        color: var(--accent-color);
+    }
+
+    .container {
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+
+    .gallery-wall {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 1.8rem;
+    }
+
+    .card-box {
+        background: var(--card-bg);
+        border-radius: 1.25rem;
+        width: 100%;
+        transition: all 0.25s ease;
+        cursor: pointer;
+        overflow: hidden;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.02), 0 2px 4px rgba(0,0,0,0.02);
+        border: 1px solid var(--card-border);
+        display: flex;
+        flex-direction: column;
+    }
+
+    .card-box:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.1);
+        border-color: var(--accent-color);
+    }
+
+    .card-media {
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        object-fit: cover;
+        display: block;
+        background: #f1f5f9;
+    }
+
+    .custom-video-wrapper {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        background: #000;
+        overflow: hidden;
+    }
+    .custom-video-wrapper video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+    .video-controls {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: rgba(0,0,0,0.7);
+        backdrop-filter: blur(8px);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 6px 12px;
+        gap: 12px;
+        opacity: 0;
+        transition: opacity 0.2s;
+        z-index: 5;
+    }
+    .custom-video-wrapper:hover .video-controls,
+    .custom-video-wrapper:focus-within .video-controls {
+        opacity: 1;
+    }
+    .video-controls button {
+        background: none;
+        border: none;
+        color: white;
+        font-size: 1.2rem;
+        cursor: pointer;
+        padding: 5px;
+        border-radius: 50%;
+        width: 32px;
+        height: 32px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: 0.1s;
+    }
+    .video-controls button:hover {
+        background: rgba(255,255,255,0.2);
+        transform: scale(1.05);
+    }
+    .video-progress {
+        flex: 1;
+        height: 4px;
+        background: rgba(255,255,255,0.3);
+        border-radius: 4px;
+        cursor: pointer;
+        position: relative;
+    }
+    .video-progress-fill {
+        width: 0%;
+        height: 100%;
+        background: var(--accent-color);
+        border-radius: 4px;
+        pointer-events: none;
+    }
+    .time-display {
+        font-size: 0.7rem;
+        color: white;
+        font-family: monospace;
+        min-width: 70px;
+        text-align: center;
+    }
+
+    .text-content {
+        padding: 2rem 1.5rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        background: var(--card-bg);
+        min-height: 280px;
+    }
+    .text-content i {
+        font-size: 2.8rem;
+        margin-bottom: 1rem;
+        color: var(--accent-color);
+        background: rgba(254,44,85,0.1);
+        padding: 12px;
+        border-radius: 1.5rem;
+    }
+    .text-content h3 {
+        font-size: 1.6rem;
+        margin-bottom: 0.6rem;
+        font-weight: 600;
+        color: var(--text-primary);
+        letter-spacing: -0.2px;
+    }
+    .text-content p {
+        font-size: 0.9rem;
+        line-height: 1.5;
+        color: #6c6c70;
+        font-weight: 400;
+    }
+    body.dark .text-content p {
+        color: #b0b0b5;
+    }
+    .text-content .small-badge {
+        margin-top: 1.2rem;
+        background: rgba(254,44,85,0.1);
+        padding: 0.4rem 1.2rem;
+        border-radius: 2rem;
+        font-size: 0.75rem;
+        color: var(--accent-color);
+        font-weight: 500;
+        display: inline-block;
+    }
+
+    .card-label {
+        padding: 0.7rem;
+        background: var(--card-bg);
+        text-align: center;
+        font-size: 0.75rem;
+        letter-spacing: 0.3px;
+        color: var(--badge-text);
+        border-top: 1px solid var(--card-border);
+        font-weight: 500;
+    }
+
+    /* Modal zoom */
+    .zoom-modal {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.96);
+        backdrop-filter: blur(16px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 2000;
+        visibility: hidden;
+        opacity: 0;
+        transition: none;
+    }
+    .zoom-modal.active {
+        visibility: visible;
+        opacity: 1;
+    }
+    .zoom-container {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        width: 90%;
+        max-width: 95vw;
+        height: 90vh;
+        max-height: 90vh;
+    }
+    .zoom-image-wrapper {
+        flex: 1 1 auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 0;
+        width: 100%;
+        overflow: hidden;
+        cursor: grab;
+    }
+    .zoom-image-wrapper:active {
+        cursor: grabbing;
+    }
+    .zoom-image {
+        max-width: 95vw;
+        max-height: 95vh;
+        width: auto;
+        height: auto;
+        object-fit: contain;
+        transition: none;
+        touch-action: pinch-zoom;
+        border-radius: 0.75rem;
+        background: rgba(0,0,0,0.3);
+        pointer-events: auto;
+    }
+    .close-zoom {
+        position: absolute;
+        top: 15px;
+        right: 20px;
+        background: rgba(0, 0, 0, 0.6);
+        backdrop-filter: blur(8px);
+        border: none;
+        font-size: 1.2rem;
+        color: white;
+        cursor: pointer;
+        border-radius: 3rem;
+        width: 44px;
+        height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 2010;
+        border: 1px solid rgba(255,255,255,0.2);
+    }
+    .swipe-indicator {
+        position: absolute;
+        bottom: 10px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: rgba(0, 0, 0, 0.5);
+        backdrop-filter: blur(8px);
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 0.7rem;
+        color: rgba(255,255,255,0.7);
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        z-index: 2010;
+        pointer-events: none;
+    }
+
+    /* Footer original con video */
+    footer {
+        margin-top: 4rem;
+        border-radius: 1.5rem;
+        max-width: 1400px;
+        margin-left: auto;
+        margin-right: auto;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 10px 30px -8px rgba(0,0,0,0.15);
+        background: #0f172a;
+    }
+    .footer-video-container {
+        position: relative;
+        width: 100%;
+        min-height: 450px;
+        background: linear-gradient(135deg, #0a0f1a 0%, #1a1f2e 100%);
+        border-radius: 1.5rem;
+        overflow: hidden;
+    }
+    .footer-video {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        background: black;
+    }
+    .video-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.4);
+        z-index: 2;
+        pointer-events: none;
+    }
+    .video-message {
+        position: absolute;
+        bottom: 30px;
+        left: 0;
+        right: 0;
+        text-align: center;
+        z-index: 3;
+        pointer-events: none;
+    }
+    .video-message span {
+        background: rgba(0, 0, 0, 0.6);
+        backdrop-filter: blur(8px);
+        padding: 8px 20px;
+        border-radius: 40px;
+        color: white;
+        font-size: 0.85rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        border: 1px solid rgba(255,255,255,0.2);
+    }
+    .contact-buttons-container {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 4;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, rgba(15, 23, 42, 0.85) 0%, rgba(30, 41, 59, 0.9) 100%);
+        backdrop-filter: blur(12px);
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.3s;
+        border-radius: 1.5rem;
+    }
+    .contact-buttons-container.active {
+        opacity: 1;
+        visibility: visible;
+    }
+    .phone-number {
+        background: #25D366;
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        padding: 14px 32px;
+        border-radius: 60px;
+        margin-bottom: 2rem;
+        font-weight: 600;
+        color: white;
+        cursor: pointer;
+        font-size: 1.2rem;
+        box-shadow: 0 6px 20px rgba(37,211,102,0.3);
+    }
+    .social-buttons {
+        display: flex;
+        justify-content: center;
+        gap: 1.5rem;
+    }
+    .social-icon {
+        width: 60px;
+        height: 60px;
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: 0.2s;
+        box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+    }
+    .social-icon img {
+        width: 32px;
+        height: 32px;
+    }
+    .social-icon:hover {
+        transform: translateY(-5px) scale(1.05);
+    }
+
+    /* Footer flotante con controles */
+    .floating-footer {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        z-index: 3000;
+    }
+    .floating-btn {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background: var(--footer-floating-bg);
+        backdrop-filter: blur(10px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        box-shadow: var(--footer-floating-shadow);
+        transition: transform 0.2s, background 0.2s;
+        border: 1px solid rgba(254,44,85,0.3);
+        color: var(--text-primary);
+        font-size: 1.4rem;
+    }
+    .floating-btn:hover {
+        transform: scale(1.08);
+        background: var(--accent-color);
+        color: white;
+    }
+
+    /* Modal de historias (TikTok style) */
+    .stories-modal {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: #000;
+        z-index: 4000;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        visibility: hidden;
+        opacity: 0;
+        transition: none;
+    }
+    .stories-modal.active {
+        visibility: visible;
+        opacity: 1;
+    }
+    .stories-container {
+        width: 100%;
+        height: 100%;
+        position: relative;
+        overflow: hidden;
+        background: #000;
+    }
+    .story-slide {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #000;
+        transition: transform 0.3s ease-out;
+        transform: translateY(100%);
+    }
+    .story-slide.active {
+        transform: translateY(0);
+    }
+    .story-slide.prev {
+        transform: translateY(-100%);
+    }
+    .story-media {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+        width: auto;
+        height: auto;
+    }
+    .story-video-wrapper {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #000;
+        position: relative;
+    }
+    .story-video {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+    }
+    .stories-close {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        width: 44px;
+        height: 44px;
+        background: rgba(0,0,0,0.6);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.5rem;
+        cursor: pointer;
+        z-index: 4100;
+        backdrop-filter: blur(8px);
+        border: 1px solid rgba(255,255,255,0.2);
+    }
+    .stories-counter {
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        background: rgba(0,0,0,0.6);
+        padding: 6px 14px;
+        border-radius: 30px;
+        color: white;
+        font-size: 0.8rem;
+        font-weight: 500;
+        z-index: 4100;
+        backdrop-filter: blur(8px);
+    }
+    .story-nav {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 50px;
+        height: 50px;
+        background: rgba(0,0,0,0.5);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 2rem;
+        cursor: pointer;
+        z-index: 4100;
+        backdrop-filter: blur(4px);
+    }
+    .story-prev {
+        left: 10px;
+    }
+    .story-next {
+        right: 10px;
+    }
+    /* Modal de texto completo con TTS */
+    .fulltext-modal {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.98);
+        z-index: 5000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        visibility: hidden;
+        opacity: 0;
+        transition: none;
+    }
+    .fulltext-modal.active {
+        visibility: visible;
+        opacity: 1;
+    }
+    .fulltext-container {
+        width: 90%;
+        max-width: 700px;
+        max-height: 85vh;
+        background: #1c1c1e;
+        border-radius: 24px;
+        padding: 1.5rem;
+        color: white;
+        display: flex;
+        flex-direction: column;
+        position: relative;
+        overflow: hidden;
+    }
+    .fulltext-title {
+        font-size: 1.8rem;
+        margin-bottom: 1rem;
+        text-align: center;
+        padding-right: 2rem;
+        color: var(--accent-color);
+    }
+    .fulltext-body {
+        flex: 1;
+        overflow-y: auto;
+        padding: 0.5rem;
+        font-size: 1rem;
+        line-height: 1.6;
+        background: #0f0f10;
+        border-radius: 16px;
+        margin-bottom: 1rem;
+        max-height: 55vh;
+        color: #eee;
+    }
+    .tts-controls {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        margin-top: 0.5rem;
+        padding: 0.5rem;
+        background: #2c2c2e;
+        border-radius: 60px;
+    }
+    .tts-controls button {
+        background: var(--accent-color);
+        border: none;
+        padding: 8px 18px;
+        border-radius: 40px;
+        color: white;
+        font-size: 1rem;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: 0.1s;
+    }
+    .tts-controls button:hover {
+        background: var(--accent-hover);
+        transform: scale(0.98);
+    }
+    .fulltext-close {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        background: rgba(255,255,255,0.2);
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        z-index: 10;
+    }
+    .fulltext-nav {
+        display: flex;
+        justify-content: center;
+        gap: 2rem;
+        margin-top: 1rem;
+    }
+    .fulltext-nav button {
+        background: var(--accent-color);
+        border: none;
+        padding: 8px 20px;
+        border-radius: 40px;
+        color: white;
+        font-size: 1rem;
+        cursor: pointer;
+    }
+
+    /* Banner de aviso para navegadores embebidos */
+    .webview-banner {
+        position: fixed;
+        bottom: 20px;
+        left: 20px;
+        right: 20px;
+        background: rgba(0,0,0,0.9);
+        backdrop-filter: blur(12px);
+        color: white;
+        padding: 14px 20px;
+        border-radius: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        z-index: 6000;
+        font-size: 0.85rem;
+        border: 1px solid var(--accent-color);
+        box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        font-weight: 500;
+        transition: opacity 0.3s;
+    }
+    .webview-banner button {
+        background: var(--accent-color);
+        border: none;
+        padding: 6px 16px;
+        border-radius: 40px;
+        color: white;
+        cursor: pointer;
+        font-weight: bold;
+        white-space: nowrap;
+    }
+    @media (max-width: 650px) {
+        .floating-footer { bottom: 15px; right: 15px; gap: 8px; }
+        .floating-btn { width: 45px; height: 45px; font-size: 1.2rem; }
+        .story-nav { width: 40px; height: 40px; font-size: 1.5rem; }
+        .fulltext-container { padding: 1rem; width: 95%; }
+        .fulltext-title { font-size: 1.4rem; }
+        .tts-controls button { padding: 6px 12px; font-size: 0.8rem; }
+        .webview-banner { font-size: 0.75rem; padding: 10px 15px; }
+        .webview-banner button { padding: 4px 12px; }
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <div class="logo-area">
+        <img src="27.jpeg" alt="Logo Galería" class="page-logo">
+        <span>Galería <a href="https://www.tiktok.com/@yeff_hur?_r=1&_t=ZS-95Af0DzE82q">Yeff_hur</a></span>
+    </div>
+    <div class="header-badge">
+        <span><i class="fas fa-hand-peace"></i> Chismes quibdoseños</span>
+        <span><i class="fas fa-ear-listen"></i> Texto a voz con resaltado</span>
+    </div>
+</header>
+
+<div class="container">
+    <div id="muroDinamico" class="gallery-wall"></div>
+</div>
+
+<!-- MODAL ZOOM -->
+<div id="zoomModal" class="zoom-modal">
+    <button class="close-zoom" id="closeZoomBtn"><i class="fas fa-times"></i></button>
+    <div class="zoom-container">
+        <div class="zoom-image-wrapper" id="zoomImageWrapper">
+            <img id="zoomImage" class="zoom-image" alt="vista ampliada">
+        </div>
+    </div>
+    <div class="swipe-indicator"><i class="fas fa-arrow-down"></i> Desliza abajo para cerrar</div>
+</div>
+
+<footer>
+    <div class="footer-video-container">
+        <video id="footerVideo" class="footer-video" muted playsinline preload="auto">
+            <source src="38.mp4" type="video/mp4">
+        </video>
+        <div class="video-overlay"></div>
+        <div class="video-message" id="videoMessage">
+            <span><i class="fas fa-play-circle"></i> Descubre la esencia de Yeff_hur...</span>
+        </div>
+        <div id="contactButtons" class="contact-buttons-container">
+            <div class="contact-buttons-wrapper">
+                <div class="phone-number" id="phoneNumberBtn">
+                    <i class="fab fa-whatsapp"></i> +57 3126267355
+                </div>
+                <div class="social-buttons">
+                    <div class="social-icon whatsapp" data-link="https://wa.me/573126267355">
+                        <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WhatsApp">
+                    </div>
+                    <div class="social-icon facebook" data-link="https://www.facebook.com/BluszitsART">
+                        <img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="Facebook">
+                    </div>
+                    <div class="social-icon tiktok" data-link="https://www.tiktok.com/@yeff_hur">
+                        <img src="https://cdn-icons-png.flaticon.com/512/3046/3046126.png" alt="TikTok">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- FOOTER FLOTANTE -->
+<div class="floating-footer">
+    <div class="floating-btn" id="darkModeBtn" title="Modo oscuro/claro"><i class="fas fa-moon"></i></div>
+    <div class="floating-btn" id="fullscreenBtn" title="Pantalla completa"><i class="fas fa-expand"></i></div>
+    <div class="floating-btn" id="storiesBtn" title="Ver historias"><i class="fas fa-play-circle"></i></div>
+</div>
+
+<!-- MODAL DE HISTORIAS -->
+<div id="storiesModal" class="stories-modal">
+    <div class="stories-container" id="storiesContainer"></div>
+    <div class="stories-close" id="storiesClose"><i class="fas fa-times"></i></div>
+    <div class="stories-counter" id="storiesCounter">0 / 0</div>
+    <div class="story-nav story-prev" id="storyPrev"><i class="fas fa-chevron-left"></i></div>
+    <div class="story-nav story-next" id="storyNext"><i class="fas fa-chevron-right"></i></div>
+</div>
+
+<!-- MODAL DE TEXTO COMPLETO CON TTS -->
+<div id="fulltextModal" class="fulltext-modal">
+    <div class="fulltext-container">
+        <div class="fulltext-close" id="fulltextClose"><i class="fas fa-times"></i></div>
+        <div class="fulltext-title" id="fulltextTitle"></div>
+        <div class="fulltext-body" id="fulltextBody"></div>
+        <div class="tts-controls">
+            <button id="ttsPlayBtn"><i class="fas fa-play"></i> Leer</button>
+            <button id="ttsPauseBtn"><i class="fas fa-pause"></i> Pausa</button>
+            <button id="ttsStopBtn"><i class="fas fa-stop"></i> Detener</button>
+        </div>
+        <div class="fulltext-nav" id="fulltextNav">
+            <button id="fulltextPrevBtn"><i class="fas fa-chevron-left"></i> Anterior</button>
+            <button id="fulltextNextBtn">Siguiente <i class="fas fa-chevron-right"></i></button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ====================== PREVENCIÓN DE CAPTURAS Y DESCARGAS ======================
+    (function preventScreenshotsAndDownloads() {
+        document.addEventListener('contextmenu', (e) => { e.preventDefault(); return false; });
+        document.querySelectorAll('img, video').forEach(el => {
+            el.addEventListener('dragstart', (e) => e.preventDefault());
+        });
+        new MutationObserver(() => {
+            document.querySelectorAll('img, video').forEach(el => {
+                if (!el.hasAttribute('data-drag-protected')) {
+                    el.setAttribute('data-drag-protected', 'true');
+                    el.addEventListener('dragstart', (e) => e.preventDefault());
+                }
+            });
+        }).observe(document.body, { childList: true, subtree: true });
+
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'PrintScreen' || 
+                (e.ctrlKey && (e.key === 's' || e.key === 'S' || e.key === 'p' || e.key === 'P')) ||
+                (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'i' || e.key === 'C' || e.key === 'c'))) {
+                e.preventDefault();
+                showFloatingMessage("⛔ Capturas y descargas deshabilitadas");
+                return false;
+            }
+        });
+    })();
+
+    // ====================== LISTA DE ARCHIVOS SIN DUPLICADOS ======================
+    const listaOriginal = [
+        "38.mp4", "58.mp4", "60.mp4", "63.mp4", "68.mp4",
+        "1.jpeg", "2.jpeg", "3.jpeg",
+        "4.jpg", "5.jpg", "6.jpeg", "8.jpeg", "9.png", "10.png", "11.jpeg", "12.jpg", "13.jpg",
+        "14.jpeg", "15.jpeg", "16.jpeg", "17.jpeg", "18.jpeg", "19.jpeg", "20.jpeg", "21.jpeg",
+        "22.jpg",
+        "23.jpeg", "24.jpeg", "25.jpeg", "26.jpeg", "27.jpeg",
+        "28.png", "29.png", "30.png", "31.jpeg", "32.png", "33.jpg", "34.jpeg", "35.jpeg", "36.jpg", "37.jpeg",
+        "39.jpeg", "40.jpeg", "41.jpeg", "42.jpeg", "43.jpeg", "44.jpeg",
+        "45.jpg", "46.jpg", "47.jpg", "48.jpeg", "49.jpeg", "50.jpeg", "51.jpeg", "52.jpg", "53.jpeg", "54.jpg", "55.jpeg",
+        "62.jpg", "64.jpeg", "66.jpeg", "67.jpeg", "69.jpeg", "80.jpeg", "81.jpeg"
+    ];
+    const normalImages = [...new Map(listaOriginal.map(f => [f, f])).values()];
+
+    const imageDescriptions = { "bingo.jpeg": "🎲 Noche de Bingo", "ofrecemos servicios.jpeg": "✨ Ofrecemos servicios creativos" };
+    const defaultImageDesc = "🖼️ Obra visual | Yeff_hur Studio";
+
+    function getFileName(src) { return src.split('/').pop(); }
+    let galleryPathPrefix = '';
+    function buildGalleryPath(src) { return galleryPathPrefix ? `${galleryPathPrefix}/${src}` : src; }
+    function encodeGalleryUrl(src) { return src.split('/').map(seg => encodeURIComponent(seg)).join('/'); }
+
+    // ====================== HISTORIAS CORREGIDAS (ortografía, tildes y puntuación) ======================
+    const textBlocks = [
+        { 
+            title: "Arrunchis: el malentendido más mk", 
+            desc: `Les cuento, pues, lo de "Arrunchis". Pasa lo siguiente: la muchacha estaba en su casa y yo en la mía. Eran las 2 de la tarde y estaba haciendo un sol que mejor dicho; yo estaba era que me ponía a lavar ropa ese día. Entonces me llega un mensaje de ella que decía: "Yeffer, buenas tardes, ¿qué haces? ¿Yeffer, vamos arrunchis?" Yo vi ese mensaje como 30 minutos después, tipo 2:30 p. m., y pues en ese momento no sabía el significado real de la palabra. Lo primero que se me vino a la mente fue buscar el significado en Google. A lo que busqué "Arrunchis Quibdó", lo busqué así porque pensé que esa frase solo la utilizaban aquí en la ciudad, ya que aquí inventan mucho, mrk. Entonces, al buscar, me aparecen solo imágenes de comidas rápidas, especialmente salchipapas y hamburguesas. Yo el mensaje de ella lo interpreté de la siguiente manera: "Yeffer, ¿vamos a comer?" o "Yeffer, ¿vamos a almorzar?", pero en vocabularios códigos, que es lo que usan aquí. Entonces yo le respondí que sí, que más tarde pasaba porque en ese momento estaba ocupado. Ella me responde, disque: "Ah bueno, hacéle pues", pero lo dice en un audio. La cosa fue que en ese momento tenía plata, como 200k si mal no estoy, entonces no lo pensé dos veces y la llevé a comer salchipapa al local Choquiburguer. Luego salimos a dar vueltas por el centro y le compré un cóctel con alcohol. Yo a ella en ese momento la vi contenta, entonces me alegré porque juré por un Cristo que sí había interpretado bien el código que fue que me mandó. Después de que ella finalizó de tomarse el cóctel, nos dimos otra vuelta y al ratico la llevé para su casa, tipo 7:30 p. m. A lo que ella me pregunta, disque: "Yefferrrr, entonces ¿vamos arrunchis o no?" Y yo le dije: "¿Cómo así? ¿Y ya no fuimos?" Ella me respondió con una rabia, disque: "¡Ah, Yeffer, hacéle pues!" y se entró para su casa. Yo me quedé ahí un momento como pensando que había hecho mal. Me subí a la moto y conducía a mi casa, pero mejor dicho, pensativo hasta decir ya no más. Apenas llegué a mi casa, lo que hice fue llamar a mi prima inmediatamente para que me diera el significado de la palabra. Ella se me burló y al final me dijo lo que era. Yo en ese momento, apenas finalicé la llamada con ella, quedé como tipo: "Ay, mrk, yo soy muy güeva, la cagué". Yo estaba pensando en llamarla en ese preciso momento, pero la pena no me dejó. Hasta que pasaron como 3 días y ella tampoco me escribía nada, y es entendible, porque imagínate. Entonces yo lo que hice fue hacer el video explicando el suceso, pero lo hice también por dos razones: 1. Para evitar corrinche, porque ustedes saben que a veces las muchachas le dicen a las otras cosas como: "Amiga, ¿vos conocés a ese pelado? Está buenísimo", y ellas responden cosas como: "Ve, manita, ese pelaito es un baboso, lo invité a pichar pero se lo dije en forma de arrunchis y me llevó fue a comer y gastarse su plata". Entonces yo, como para evitar eso también, y 2. Para que ella viera el video. Pero mira, no lo vio solo ella, sino que lo vio aproximadamente medio millón de personas, qué pena. Pero bueno, lo hecho, hecho está.
+
+Bueno, ahora que subí el video, ella lo vio, pero aún así no me escribió. Entonces yo la llamé en vivo en TikTok. Ese live lo vieron más de 200 personas, mrk. Nosotros hablamos y ella me trató fue de la peor manera posible, mrk. El hecho fue que con esa llamada no llegamos a nada. Al día siguiente de la llamada, fui hasta su casa y le hablé con criterio. Le dije que dejara la ridiculez, que todos no conocemos las mismas palabras, y a ella se le metió que o yo no quería nada con ella, o simplemente quería era hacer el video y ponerla de payasa. Hasta que hablamos claro y estamos bien ahora.
+Eso es mucho: uno enredarse por la desinformación, mrk.`,
+            icon: "fas fa-heart-broken",
+            message: "😂 El chisme del arrunchis"
+        },
+        { 
+            title: "La caída en moto y la indiferente", 
+            desc: `Esta que me pasó fue más actual.
+Hoy es jueves, 2 de abril del 2026. Lo que me pasó fue ayer.
+Mira, pues, como es la cosa, mrk. Yo estaba donde una amiga, cierto, pero yo ya llevaba días hablándole a mi amiga sobre una pelada que, mejor dicho, me gustaba. Entonces ese día, miércoles 1 de abril, ella estaba ahí afuera de la casa de mi amiga y yo estaba allí. Yo la veía y le decía a mi amiga cosas como: "Esa pelada está muy buena. Vea, voy a hacer es pero lo posible para que me preste atención". Entonces ella subió una foto a su estado de WhatsApp. Mi amiga me la muestra y quedé encantado. Entonces le quité el celular a mi amiga y le escribí a la pelada, disque: "Un amigo gusta durísimo de vos", y le mandé una foto mía, desde el celular de mi amiga, obviamente. Y a la final yo ya me iba para mi casa, y por andar de chicanero, mrk, cogiendo la curva de la casa de mi amiga en moto, aceleré súper rápido y ahí había arena. Entonces la llanta se deslizó y caí al piso, al lado de ella prácticamente. Yo me quedé tirado en ese piso como que 40 segundos y mi amiga escuchó el estruendo y salió corriendo a donde estaba yo y me vio tirado en ese piso. Y de allá gritaban unos pelaitos, disque: "¡Se cayó arrunchis!" A mí la putería me quería matar, mrk. A la final me levanté. La mamá de mi amiga, que por cierto muy buena esa señora, le dijo al hermanito que levantara la moto y las cosas que se me regaron y que la entrara porque me había golpeado feo la cabeza y así no iba a salir. El hecho fue que pasé una pena muy fea, mrk. Con la ayuda de Dios, a esa pelada no pienso ni verla nunca más, porque otra me ayudaba, pero ella estaba ahí y ni para preguntarle a uno si se golpeó o algo. No hizo fue absolutamente nada. Ahí es que uno se va dando cuenta el tipo de persona que es la gente.`,
+            icon: "fas fa-motorcycle",
+            message: "🏍️ La caída más penosa"
+        }
+    ];
+
+    let muroItems = [];
+    function populateMuroItems() {
+        muroItems = [];
+        textBlocks.forEach(txt => muroItems.push({ kind: "text", data: txt }));
+        normalImages.forEach((src, idx) => {
+            const fileName = getFileName(src);
+            const fileUri = buildGalleryPath(fileName);
+            const lower = fileName.toLowerCase();
+            if (lower.endsWith('.mp4') || lower.endsWith('.webm') || lower.endsWith('.mov')) {
+                muroItems.push({ kind: "video", data: { url: fileUri, alt: `Video ${idx+1}`, fileName } });
+            } else {
+                muroItems.push({ kind: "image", data: { url: fileUri, alt: `Obra ${idx+1}`, fileName } });
+            }
+        });
+    }
+
+    function shuffleArray(arr) {
+        for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+    }
+
+    function showFloatingMessage(text, duration = 2500) {
+        const msgDiv = document.createElement("div");
+        msgDiv.style.cssText = `position:fixed; bottom:30px; left:50%; transform:translateX(-50%); background:#1e293b; color:white; padding:10px 22px; border-radius:40px; font-weight:500; z-index:5000; font-size:0.85rem; backdrop-filter:blur(12px); animation:msgFade 2s ease forwards; pointer-events:none; white-space:nowrap; box-shadow:0 8px 20px rgba(0,0,0,0.1);`;
+        msgDiv.innerHTML = `<i class="fas fa-shield-alt" style="margin-right:6px;"></i> ${text}`;
+        document.body.appendChild(msgDiv);
+        const style = document.createElement("style");
+        style.textContent = `@keyframes msgFade {0%{opacity:0; transform:translateX(-50%) translateY(20px);}15%{opacity:1; transform:translateX(-50%) translateY(0);}85%{opacity:1;}100%{opacity:0; transform:translateX(-50%) translateY(-15px); visibility:hidden;}}`;
+        document.head.appendChild(style);
+        setTimeout(() => msgDiv.remove(), duration);
+    }
+
+    // ====================== REPRODUCTOR PERSONALIZADO ======================
+    function createCustomVideoPlayer(videoSrc, altText) {
+        const wrapper = document.createElement('div');
+        wrapper.className = 'custom-video-wrapper';
+        const video = document.createElement('video');
+        video.src = encodeGalleryUrl(videoSrc);
+        video.playsInline = true;
+        video.preload = 'metadata';
+        video.setAttribute('controlslist', 'nodownload');
+        video.disablePictureInPicture = true;
+        
+        const controls = document.createElement('div');
+        controls.className = 'video-controls';
+        controls.innerHTML = `
+            <button class="play-pause-btn"><i class="fas fa-play"></i></button>
+            <div class="video-progress"><div class="video-progress-fill"></div></div>
+            <span class="time-display">0:00 / 0:00</span>
+            <button class="mute-btn"><i class="fas fa-volume-up"></i></button>
+            <button class="fullscreen-btn"><i class="fas fa-expand"></i></button>
+        `;
+        wrapper.appendChild(video);
+        wrapper.appendChild(controls);
+        
+        const playBtn = controls.querySelector('.play-pause-btn');
+        const progressBar = controls.querySelector('.video-progress');
+        const progressFill = controls.querySelector('.video-progress-fill');
+        const timeDisplay = controls.querySelector('.time-display');
+        const muteBtn = controls.querySelector('.mute-btn');
+        const fullBtn = controls.querySelector('.fullscreen-btn');
+        
+        let isPlaying = false;
+        let isFullscreen = false;
+        
+        function updatePlayButton() { playBtn.innerHTML = isPlaying ? '<i class="fas fa-pause"></i>' : '<i class="fas fa-play"></i>'; }
+        function togglePlay() {
+            if (video.paused) { video.play().catch(e=>{}); isPlaying = true; } 
+            else { video.pause(); isPlaying = false; }
+            updatePlayButton();
+        }
+        video.addEventListener('play', () => { isPlaying = true; updatePlayButton(); });
+        video.addEventListener('pause', () => { isPlaying = false; updatePlayButton(); });
+        video.addEventListener('timeupdate', () => {
+            const percent = (video.currentTime / video.duration) * 100;
+            progressFill.style.width = percent + '%';
+            const format = (t) => { let m = Math.floor(t/60); let s = Math.floor(t%60); return `${m}:${s<10?'0'+s:s}`; };
+            timeDisplay.textContent = `${format(video.currentTime)} / ${format(video.duration || 0)}`;
+        });
+        video.addEventListener('loadedmetadata', () => { timeDisplay.textContent = `0:00 / ${Math.floor(video.duration/60)}:${Math.floor(video.duration%60)}`; });
+        progressBar.addEventListener('click', (e) => {
+            const rect = progressBar.getBoundingClientRect();
+            const pos = (e.clientX - rect.left) / rect.width;
+            video.currentTime = pos * video.duration;
+        });
+        muteBtn.addEventListener('click', () => { video.muted = !video.muted; muteBtn.innerHTML = video.muted ? '<i class="fas fa-volume-mute"></i>' : '<i class="fas fa-volume-up"></i>'; });
+        
+        function toggleFullscreen() {
+            if (!isFullscreen) {
+                if (wrapper.requestFullscreen) wrapper.requestFullscreen();
+                else if (wrapper.webkitRequestFullscreen) wrapper.webkitRequestFullscreen();
+            } else {
+                if (document.exitFullscreen) document.exitFullscreen();
+                else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+            }
+        }
+        fullBtn.addEventListener('click', toggleFullscreen);
+        document.addEventListener('fullscreenchange', () => {
+            isFullscreen = !!document.fullscreenElement;
+            fullBtn.innerHTML = isFullscreen ? '<i class="fas fa-compress"></i>' : '<i class="fas fa-expand"></i>';
+        });
+        playBtn.addEventListener('click', togglePlay);
+        video.addEventListener('click', togglePlay);
+        video.addEventListener('contextmenu', (e) => e.preventDefault());
+        return wrapper;
+    }
+
+    // ====================== CONSTRUCCIÓN DEL MURO ======================
+    const muroDiv = document.getElementById("muroDinamico");
+    function buildWall() {
+        muroDiv.innerHTML = "";
+        muroItems.forEach((item) => {
+            const card = document.createElement("div");
+            card.className = "card-box";
+            if (item.kind === "text") {
+                const txt = item.data;
+                const textDiv = document.createElement("div");
+                textDiv.className = "text-content";
+                const shortDesc = txt.desc.length > 150 ? txt.desc.substring(0, 150) + "..." : txt.desc;
+                textDiv.innerHTML = `<i class="${txt.icon}"></i><h3>${txt.title}</h3><p>${shortDesc}</p><span class="small-badge"><i class="fas fa-dove"></i> Chisme quibdoseño</span>`;
+                card.appendChild(textDiv);
+                const label = document.createElement("div");
+                label.className = "card-label";
+                label.innerHTML = "<i class='fas fa-ear-listen'></i> Escuchar historia con resaltado";
+                card.appendChild(label);
+                card.addEventListener("click", () => {
+                    openFullTextForIndex(textBlocks.indexOf(txt));
+                });
+            } 
+            else if (item.kind === "image") {
+                const imgUrl = item.data.url;
+                const imgElem = document.createElement("img");
+                imgElem.src = encodeGalleryUrl(imgUrl);
+                imgElem.alt = item.data.alt;
+                imgElem.className = "card-media";
+                imgElem.loading = "lazy";
+                imgElem.onerror = () => { imgElem.src = "27.jpeg"; };
+                card.appendChild(imgElem);
+                card.addEventListener("click", (e) => {
+                    e.stopPropagation();
+                    const baseName = getFileName(imgUrl);
+                    const desc = imageDescriptions[baseName] || defaultImageDesc;
+                    openZoomModal(imgUrl, desc);
+                });
+            }
+            else if (item.kind === "video") {
+                const videoPlayer = createCustomVideoPlayer(item.data.url, item.data.alt);
+                card.appendChild(videoPlayer);
+            }
+            muroDiv.appendChild(card);
+        });
+    }
+
+    // ====================== MODAL ZOOM (corregido: muestra la imagen correcta) ======================
+    const zoomModal = document.getElementById("zoomModal");
+    const zoomImage = document.getElementById("zoomImage");
+    const zoomImageWrapper = document.getElementById("zoomImageWrapper");
+    const closeZoomBtn = document.getElementById("closeZoomBtn");
+    let hammerZoom = null, swipeZoom = null;
+    function openZoomModal(imgSrc, description) {
+        // Construir la URL correcta de la imagen
+        let srcToUse = imgSrc;
+        try {
+            const url = new URL(imgSrc, window.location.href);
+            if (url.origin === window.location.origin) srcToUse = url.pathname.replace(/^\//, '');
+        } catch(e) {}
+        const encodedSrc = /^(https?:)?\/\//i.test(srcToUse) ? srcToUse : encodeGalleryUrl(srcToUse);
+        zoomImage.style.transform = "scale(1)";
+        zoomImage.onerror = () => { zoomImage.src = "27.jpeg"; };
+        zoomImage.src = encodedSrc;
+        zoomModal.classList.add("active");
+        if (hammerZoom) hammerZoom.destroy();
+        const mc = new Hammer.Manager(zoomImage);
+        const pinch = new Hammer.Pinch();
+        mc.add(pinch);
+        let currentScale = 1;
+        mc.on("pinchstart", () => { currentScale = parseFloat(zoomImage.style.transform.replace("scale(", "").replace(")", "")) || 1; });
+        mc.on("pinchmove", (e) => { let newScale = Math.min(Math.max(currentScale * e.scale, 1), 3); zoomImage.style.transform = `scale(${newScale})`; });
+        hammerZoom = mc;
+        if (swipeZoom) swipeZoom.destroy();
+        const swipeManager = new Hammer.Manager(zoomImageWrapper);
+        const swipeDown = new Hammer.Swipe({ direction: Hammer.DIRECTION_VERTICAL, threshold: 30 });
+        swipeManager.add(swipeDown);
+        swipeManager.on("swipedown", () => { closeZoom(); });
+        swipeZoom = swipeManager;
+    }
+    function closeZoom() {
+        zoomModal.classList.remove("active");
+        if (hammerZoom) { hammerZoom.destroy(); hammerZoom = null; }
+        if (swipeZoom) { swipeZoom.destroy(); swipeZoom = null; }
+        zoomImage.style.transform = "scale(1)";
+    }
+    zoomModal.addEventListener("click", (e) => { if (e.target === zoomModal) closeZoom(); });
+    closeZoomBtn.addEventListener("click", closeZoom);
+    document.querySelector('.logo-area .page-logo')?.addEventListener('click', (e) => { e.preventDefault(); openZoomModal("27.jpeg", "Logo Yeff_hur"); });
+
+    // ====================== VIDEO FOOTER ======================
+    const footerVideo = document.getElementById("footerVideo");
+    const contactDiv = document.getElementById("contactButtons");
+    const videoMsg = document.getElementById("videoMessage");
+    let videoEnded = false;
+    footerVideo.addEventListener('ended', () => {
+        if (!videoEnded) { videoEnded = true; videoMsg.style.opacity = '0'; setTimeout(() => { videoMsg.style.display = 'none'; }, 500); contactDiv.classList.add('active'); }
+    });
+    const observer = new IntersectionObserver((entries) => { entries.forEach(entry => { if (entry.isIntersecting && !videoEnded) { footerVideo.play().catch(()=>{}); } }); }, { threshold: 0.3 });
+    observer.observe(document.querySelector('footer'));
+    document.getElementById("phoneNumberBtn")?.addEventListener("click", () => window.open("https://wa.me/573126267355", "_blank"));
+    document.querySelectorAll(".social-icon").forEach(icon => { icon.addEventListener("click", (e) => { e.stopPropagation(); const link = icon.getAttribute("data-link"); if (link) window.open(link, "_blank"); }); });
+
+    // ====================== CONTROLES FLOTANTES ======================
+    const darkModeBtn = document.getElementById("darkModeBtn");
+    darkModeBtn.addEventListener("click", () => {
+        document.body.classList.toggle("dark");
+        const isDark = document.body.classList.contains("dark");
+        localStorage.setItem("darkMode", isDark);
+        darkModeBtn.innerHTML = isDark ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+        showFloatingMessage(isDark ? "Modo oscuro activado (TikTok style)" : "Modo claro activado");
+    });
+    if (localStorage.getItem("darkMode") === "true") {
+        document.body.classList.add("dark");
+        darkModeBtn.innerHTML = '<i class="fas fa-sun"></i>';
+    }
+    const fullscreenBtn = document.getElementById("fullscreenBtn");
+    fullscreenBtn.addEventListener("click", () => {
+        if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen().catch(e => showFloatingMessage("No se pudo activar pantalla completa"));
+        } else {
+            document.exitFullscreen();
+        }
+    });
+    document.addEventListener("fullscreenchange", () => {
+        fullscreenBtn.innerHTML = document.fullscreenElement ? '<i class="fas fa-compress"></i>' : '<i class="fas fa-expand"></i>';
+    });
+
+    // ====================== MODAL DE HISTORIAS (con pausa/reanudación correcta y navegación vertical) ======================
+    const storiesModal = document.getElementById("storiesModal");
+    const storiesContainer = document.getElementById("storiesContainer");
+    const storiesClose = document.getElementById("storiesClose");
+    const storiesCounter = document.getElementById("storiesCounter");
+    const storyPrev = document.getElementById("storyPrev");
+    const storyNext = document.getElementById("storyNext");
+    let storiesItems = [];
+    let currentStoryIndex = 0;
+    let activeVideo = null;
+    let storySwipeClose = null;
+
+    // Función para crear controles de video reutilizable (para historias)
+    function attachVideoControls(video, wrapper, controlsDiv) {
+        const playBtn = controlsDiv.querySelector(".play-pause-btn");
+        const progressBar = controlsDiv.querySelector(".video-progress");
+        const progressFill = controlsDiv.querySelector(".video-progress-fill");
+        const timeDisplay = controlsDiv.querySelector(".time-display");
+        const muteBtn = controlsDiv.querySelector(".mute-btn");
+        const fullBtn = controlsDiv.querySelector(".fullscreen-btn");
+        let isPlaying = false, isFullscreen = false;
+        
+        function updatePlayBtn() { playBtn.innerHTML = isPlaying ? '<i class="fas fa-pause"></i>' : '<i class="fas fa-play"></i>'; }
+        function togglePlay() {
+            if (video.paused) { 
+                video.play().catch(e=>console.log); 
+                isPlaying = true; 
+            } else { 
+                video.pause(); 
+                isPlaying = false; 
+            }
+            updatePlayBtn();
+        }
+        video.addEventListener("play", () => { isPlaying = true; updatePlayBtn(); });
+        video.addEventListener("pause", () => { isPlaying = false; updatePlayBtn(); });
+        video.addEventListener("timeupdate", () => {
+            const percent = (video.currentTime / video.duration) * 100;
+            progressFill.style.width = percent + "%";
+            const format = (t) => { let m = Math.floor(t/60); let s = Math.floor(t%60); return `${m}:${s<10?'0'+s:s}`; };
+            timeDisplay.textContent = `${format(video.currentTime)} / ${format(video.duration || 0)}`;
+        });
+        video.addEventListener("loadedmetadata", () => { timeDisplay.textContent = `0:00 / ${Math.floor(video.duration/60)}:${Math.floor(video.duration%60)}`; });
+        progressBar.addEventListener("click", (e) => {
+            const rect = progressBar.getBoundingClientRect();
+            const pos = (e.clientX - rect.left) / rect.width;
+            video.currentTime = pos * video.duration;
+        });
+        muteBtn.addEventListener("click", () => { video.muted = !video.muted; muteBtn.innerHTML = video.muted ? '<i class="fas fa-volume-mute"></i>' : '<i class="fas fa-volume-up"></i>'; });
+        function toggleFullscreen() {
+            if (!isFullscreen) {
+                if (wrapper.requestFullscreen) wrapper.requestFullscreen();
+                else if (wrapper.webkitRequestFullscreen) wrapper.webkitRequestFullscreen();
+            } else {
+                if (document.exitFullscreen) document.exitFullscreen();
+                else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+            }
+        }
+        fullBtn.addEventListener("click", toggleFullscreen);
+        document.addEventListener("fullscreenchange", () => {
+            isFullscreen = !!document.fullscreenElement;
+            fullBtn.innerHTML = isFullscreen ? '<i class="fas fa-compress"></i>' : '<i class="fas fa-expand"></i>';
+        });
+        playBtn.addEventListener("click", togglePlay);
+        video.addEventListener("click", togglePlay);
+        video.addEventListener("contextmenu", (e) => e.preventDefault());
+    }
+
+    function buildStories() {
+        storiesItems = [];
+        textBlocks.forEach((txt, idx) => {
+            storiesItems.push({ type: "text", data: txt, index: idx });
+        });
+        normalImages.forEach(file => {
+            const lower = file.toLowerCase();
+            const isVideo = lower.endsWith('.mp4') || lower.endsWith('.webm') || lower.endsWith('.mov');
+            if (isVideo) {
+                storiesItems.push({ type: "video", url: file });
+            } else {
+                storiesItems.push({ type: "image", url: file });
+            }
+        });
+        storiesContainer.innerHTML = "";
+        storiesItems.forEach((item, idx) => {
+            const slide = document.createElement("div");
+            slide.className = "story-slide";
+            if (idx === 0) slide.classList.add("active");
+            if (item.type === "image") {
+                const img = document.createElement("img");
+                img.src = encodeGalleryUrl(item.url);
+                img.className = "story-media";
+                img.alt = "Historia";
+                img.onerror = () => { img.src = "27.jpeg"; };
+                slide.appendChild(img);
+            } else if (item.type === "video") {
+                const wrapper = document.createElement("div");
+                wrapper.className = "story-video-wrapper";
+                const video = document.createElement("video");
+                video.src = encodeGalleryUrl(item.url);
+                video.className = "story-video";
+                video.playsInline = true;
+                video.preload = "auto";
+                video.setAttribute("controlslist", "nodownload");
+                video.disablePictureInPicture = true;
+                const controlsDiv = document.createElement("div");
+                controlsDiv.className = "video-controls";
+                controlsDiv.style.opacity = "0";
+                controlsDiv.innerHTML = `
+                    <button class="play-pause-btn"><i class="fas fa-play"></i></button>
+                    <div class="video-progress"><div class="video-progress-fill"></div></div>
+                    <span class="time-display">0:00 / 0:00</span>
+                    <button class="mute-btn"><i class="fas fa-volume-up"></i></button>
+                    <button class="fullscreen-btn"><i class="fas fa-expand"></i></button>
+                `;
+                wrapper.appendChild(video);
+                wrapper.appendChild(controlsDiv);
+                slide.appendChild(wrapper);
+                attachVideoControls(video, wrapper, controlsDiv);
+                slide.videoElement = video;
+            } else if (item.type === "text") {
+                const txt = item.data;
+                const textDiv = document.createElement("div");
+                textDiv.style.cssText = "background: rgba(0,0,0,0.8); padding: 2rem; border-radius: 24px; max-width: 90%; text-align: center; color: white; overflow-y: auto; max-height: 80%;";
+                const shortDesc = txt.desc.length > 150 ? txt.desc.substring(0, 150) + "..." : txt.desc;
+                textDiv.innerHTML = `
+                    <i class="${txt.icon}" style="font-size: 3rem; margin-bottom: 1rem; display: block;"></i>
+                    <h2 style="font-size: 2rem; margin-bottom: 1rem;">${txt.title}</h2>
+                    <p style="font-size: 1rem; line-height: 1.5; margin-bottom: 1.5rem;">${shortDesc}</p>
+                    ${txt.desc.length > 150 ? '<button class="read-more-btn" style="background: #fe2c55; border: none; padding: 8px 20px; border-radius: 40px; color: white; cursor: pointer;">Leer más</button>' : ''}
+                `;
+                slide.appendChild(textDiv);
+                const readMoreBtn = textDiv.querySelector(".read-more-btn");
+                if (readMoreBtn) {
+                    readMoreBtn.addEventListener("click", (e) => {
+                        e.stopPropagation();
+                        openFullTextForIndex(item.index);
+                    });
+                }
+            }
+            storiesContainer.appendChild(slide);
+        });
+        updateStoriesCounter();
+    }
+
+    function updateStoriesCounter() { storiesCounter.innerText = `${currentStoryIndex+1} / ${storiesItems.length}`; }
+    function showStory(index) {
+        if (index < 0) index = 0;
+        if (index >= storiesItems.length) index = storiesItems.length - 1;
+        const slides = document.querySelectorAll(".story-slide");
+        if (slides.length === 0) return;
+        if (activeVideo) { 
+            activeVideo.pause(); 
+            activeVideo.currentTime = 0; 
+            activeVideo = null; 
+        }
+        slides.forEach((slide, i) => {
+            slide.classList.remove("active", "prev");
+            if (i === index) slide.classList.add("active");
+            else if (i === index - 1) slide.classList.add("prev");
+            if (slide.videoElement) { 
+                slide.videoElement.pause(); 
+                slide.videoElement.currentTime = 0; 
+            }
+        });
+        currentStoryIndex = index;
+        updateStoriesCounter();
+        const activeSlide = slides[currentStoryIndex];
+        if (activeSlide && activeSlide.videoElement) {
+            activeVideo = activeSlide.videoElement;
+            activeVideo.play().catch(e => console.log);
+        }
+    }
+    function nextStory() { if (currentStoryIndex + 1 < storiesItems.length) showStory(currentStoryIndex + 1); else closeStories(); }
+    function prevStory() { if (currentStoryIndex - 1 >= 0) showStory(currentStoryIndex - 1); }
+    
+    function openStories() {
+        if (storiesItems.length === 0) buildStories();
+        storiesModal.classList.add("active");
+        document.body.classList.add("modal-open");
+        showStory(0);
+        if (storySwipeClose) storySwipeClose.destroy();
+        const hammerManager = new Hammer.Manager(storiesModal);
+        const swipeUp = new Hammer.Swipe({ direction: Hammer.DIRECTION_VERTICAL, threshold: 50 });
+        hammerManager.add(swipeUp);
+        hammerManager.on("swipeup", () => { nextStory(); });
+        hammerManager.on("swipedown", () => { prevStory(); });
+        storySwipeClose = hammerManager;
+    }
+    function closeStories() {
+        storiesModal.classList.remove("active");
+        document.body.classList.remove("modal-open");
+        if (activeVideo) { activeVideo.pause(); activeVideo = null; }
+        if (storySwipeClose) { storySwipeClose.destroy(); storySwipeClose = null; }
+    }
+    storiesClose.addEventListener("click", closeStories);
+    storyPrev.addEventListener("click", prevStory);
+    storyNext.addEventListener("click", nextStory);
+    document.getElementById("storiesBtn").addEventListener("click", openStories);
+
+    // ====================== TEXTO A VOZ SIN RESALTADO, con reemplazo de "mrk" y eliminación de emojis ======================
+    const fulltextModal = document.getElementById("fulltextModal");
+    const fulltextTitle = document.getElementById("fulltextTitle");
+    const fulltextBody = document.getElementById("fulltextBody");
+    const fulltextClose = document.getElementById("fulltextClose");
+    const fulltextPrevBtn = document.getElementById("fulltextPrevBtn");
+    const fulltextNextBtn = document.getElementById("fulltextNextBtn");
+    const ttsPlayBtn = document.getElementById("ttsPlayBtn");
+    const ttsPauseBtn = document.getElementById("ttsPauseBtn");
+    const ttsStopBtn = document.getElementById("ttsStopBtn");
+    
+    let currentTextIndex = 0;
+    let currentUtterance = null;
+    let isPaused = false;
+    
+    function cleanTextForTTS(text) {
+        let cleaned = text.replace(/\bmrk\b/gi, "marica");
+        cleaned = cleaned.replace(/[\p{Emoji_Presentation}\p{Extended_Pictographic}]/gu, '');
+        cleaned = cleaned.replace(/[:;][\-~]?[()dDpP]/g, '');
+        return cleaned;
+    }
+    
+    function openFullTextForIndex(index) {
+        stopTTS();
+        currentTextIndex = index;
+        updateFullTextModal();
+        fulltextModal.classList.add("active");
+        document.body.classList.add("modal-open");
+    }
+    
+    function updateFullTextModal() {
+        const txt = textBlocks[currentTextIndex];
+        fulltextTitle.innerText = txt.title;
+        fulltextBody.innerText = txt.desc;
+    }
+    
+    function startTTS() {
+        if (currentUtterance) stopTTS();
+        const rawText = textBlocks[currentTextIndex].desc;
+        const cleanText = cleanTextForTTS(rawText);
+        if (!cleanText.trim()) {
+            showFloatingMessage("No hay texto legible para leer");
+            return;
+        }
+        currentUtterance = new SpeechSynthesisUtterance(cleanText);
+        let voices = speechSynthesis.getVoices();
+        const spanishVoice = voices.find(v => v.lang.startsWith('es'));
+        if (spanishVoice) currentUtterance.voice = spanishVoice;
+        currentUtterance.lang = 'es-ES';
+        currentUtterance.rate = 0.9;
+        currentUtterance.pitch = 1;
+        
+        currentUtterance.onend = () => {
+            currentUtterance = null;
+            isPaused = false;
+        };
+        currentUtterance.onerror = () => {
+            currentUtterance = null;
+            isPaused = false;
+        };
+        speechSynthesis.speak(currentUtterance);
+        isPaused = false;
+    }
+    
+    function pauseTTS() {
+        if (speechSynthesis.speaking && !speechSynthesis.paused) {
+            speechSynthesis.pause();
+            isPaused = true;
+        }
+    }
+    
+    function resumeTTS() {
+        if (speechSynthesis.paused) {
+            speechSynthesis.resume();
+            isPaused = false;
+        } else if (!speechSynthesis.speaking && currentUtterance) {
+            startTTS();
+        }
+    }
+    
+    function stopTTS() {
+        if (speechSynthesis.speaking || speechSynthesis.pending) {
+            speechSynthesis.cancel();
+        }
+        currentUtterance = null;
+        isPaused = false;
+    }
+    
+    ttsPlayBtn.addEventListener("click", () => {
+        if (speechSynthesis.paused) {
+            resumeTTS();
+        } else {
+            startTTS();
+        }
+    });
+    ttsPauseBtn.addEventListener("click", pauseTTS);
+    ttsStopBtn.addEventListener("click", stopTTS);
+    
+    function nextFullText() {
+        if (currentTextIndex + 1 < textBlocks.length) {
+            stopTTS();
+            currentTextIndex++;
+            updateFullTextModal();
+        } else {
+            showFloatingMessage("Último chisme, no hay más");
+        }
+    }
+    function prevFullText() {
+        if (currentTextIndex - 1 >= 0) {
+            stopTTS();
+            currentTextIndex--;
+            updateFullTextModal();
+        } else {
+            showFloatingMessage("Primer chisme, no hay antes");
+        }
+    }
+    fulltextClose.addEventListener("click", () => { stopTTS(); fulltextModal.classList.remove("active"); document.body.classList.remove("modal-open"); });
+    fulltextPrevBtn.addEventListener("click", prevFullText);
+    fulltextNextBtn.addEventListener("click", nextFullText);
+    
+    let textSwipeClose = null;
+    function initTextSwipe() {
+        if (textSwipeClose) textSwipeClose.destroy();
+        const hammer = new Hammer.Manager(fulltextModal);
+        const swipeDown = new Hammer.Swipe({ direction: Hammer.DIRECTION_VERTICAL, threshold: 50 });
+        hammer.add(swipeDown);
+        hammer.on("swipedown", () => { stopTTS(); fulltextModal.classList.remove("active"); document.body.classList.remove("modal-open"); });
+        textSwipeClose = hammer;
+    }
+    initTextSwipe();
+    
+    // Precargar voces
+    speechSynthesis.getVoices();
+    
+    // ====================== DETECCIÓN DE NAVEGADOR EMBEBIDO (TikTok, Instagram, etc.) ======================
+    function isEmbeddedBrowser() {
+        const ua = navigator.userAgent.toLowerCase();
+        const isTikTok = ua.includes('tiktok');
+        const isInstagram = ua.includes('instagram');
+        const isFacebook = ua.includes('fb') || ua.includes('fban');
+        const isTwitter = ua.includes('twitter');
+        // También detectar WebView genérico
+        const isWebView = (window.navigator.standalone === false) || (window.navigator.userAgent.includes('wv'));
+        return isTikTok || isInstagram || isFacebook || isTwitter || isWebView;
+    }
+    
+    function showWebviewBanner() {
+        const banner = document.createElement('div');
+        banner.className = 'webview-banner';
+        banner.innerHTML = `
+            <span><i class="fas fa-external-link-alt"></i> Para ver todo el contenido, abre en navegador externo.</span>
+            <button id="closeBannerBtn">Aceptar</button>
+        `;
+        document.body.appendChild(banner);
+        document.getElementById('closeBannerBtn').addEventListener('click', () => {
+            banner.remove();
+        });
+        // Auto cerrar después de 10 segundos
+        setTimeout(() => {
+            if (banner.parentNode) banner.remove();
+        }, 10000);
+    }
+    
+    if (isEmbeddedBrowser()) {
+        showWebviewBanner();
+    }
+    
+    // ====================== SALUDO DINÁMICO (tarde/noche) ======================
+    function showWelcomeMessage() {
+        const now = new Date();
+        const hours = now.getHours();
+        let saludo = (hours < 18) ? "tarde" : "noche";
+        showFloatingMessage(`🛡️ Protección activa | ${normalImages.length} archivos únicos | 2 chismes con voz | Buenas ${saludo}`);
+    }
+    
+    // ====================== INICIALIZACIÓN ======================
+    populateMuroItems();
+    muroItems = shuffleArray(muroItems);
+    buildWall();
+    buildStories();
+    showWelcomeMessage();
+</script>
+</body>
+</html>
