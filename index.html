@@ -6,9 +6,7 @@
 <base href="./">
 <title>Yeff_hur Studio | Chismes y Galería</title>
 <link rel="icon" href="27.jpeg" type="image/jpeg">
-<!-- Font Awesome 6 -->
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-<!-- Hammer.js para gestos táctiles -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/hammer.js/2.0.8/hammer.min.js"></script>
 <style>
     * {
@@ -18,8 +16,6 @@
         user-select: none;
         -webkit-tap-highlight-color: transparent;
     }
-
-    /* ========== TEMA CLARO (TikTok style) ========== */
     :root {
         --bg-body: #fafafa;
         --text-primary: #121212;
@@ -30,11 +26,9 @@
         --badge-text: #161823;
         --footer-floating-bg: rgba(255,255,255,0.95);
         --footer-floating-shadow: 0 4px 12px rgba(0,0,0,0.1);
-        --accent-color: #fe2c55;   /* Rojo TikTok */
+        --accent-color: #fe2c55;
         --accent-hover: #e01e4a;
     }
-
-    /* ========== TEMA OSCURO (TikTok dark mode) ========== */
     body.dark {
         --bg-body: #0a0a0a;
         --text-primary: #ffffff;
@@ -48,7 +42,6 @@
         --accent-color: #fe2c55;
         --accent-hover: #e01e4a;
     }
-
     body {
         background: var(--bg-body);
         font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, 'Poppins', sans-serif;
@@ -57,16 +50,8 @@
         min-height: 100vh;
         transition: background 0.2s, color 0.2s;
     }
-    body.modal-open {
-        overflow: hidden;
-    }
-
-    img, video {
-        -webkit-user-drag: none;
-        user-drag: none;
-        pointer-events: auto;
-    }
-
+    body.modal-open { overflow: hidden; }
+    img, video { -webkit-user-drag: none; user-drag: none; pointer-events: auto; }
     header {
         max-width: 1300px;
         margin: 0 auto 2rem auto;
@@ -78,7 +63,6 @@
         padding-bottom: 1rem;
         border-bottom: 2px solid var(--header-border);
     }
-
     .logo-area {
         display: flex;
         align-items: center;
@@ -101,7 +85,7 @@
         border-radius: 50%;
         object-fit: cover;
         border: 2px solid var(--accent-color);
-        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+        box-shadow: 0 3px 10px rgba(0,0,0,0.15);
         cursor: pointer;
     }
     .logo-area a {
@@ -110,10 +94,7 @@
         border-bottom: 2px solid var(--accent-color);
         transition: 0.2s;
     }
-    .logo-area a:hover {
-        color: var(--accent-color);
-    }
-
+    .logo-area a:hover { color: var(--accent-color); }
     .header-badge {
         display: flex;
         gap: 1.5rem;
@@ -126,22 +107,13 @@
         font-weight: 500;
         box-shadow: 0 1px 3px rgba(0,0,0,0.02);
     }
-    .header-badge span i {
-        margin-right: 0.4rem;
-        color: var(--accent-color);
-    }
-
-    .container {
-        max-width: 1400px;
-        margin: 0 auto;
-    }
-
+    .header-badge span i { margin-right: 0.4rem; color: var(--accent-color); }
+    .container { max-width: 1400px; margin: 0 auto; }
     .gallery-wall {
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
         gap: 1.8rem;
     }
-
     .card-box {
         background: var(--card-bg);
         border-radius: 1.25rem;
@@ -154,13 +126,11 @@
         display: flex;
         flex-direction: column;
     }
-
     .card-box:hover {
         transform: translateY(-6px);
-        box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.1);
+        box-shadow: 0 20px 30px -12px rgba(0,0,0,0.1);
         border-color: var(--accent-color);
     }
-
     .card-media {
         width: 100%;
         aspect-ratio: 1 / 1;
@@ -168,7 +138,6 @@
         display: block;
         background: #f1f5f9;
     }
-
     .custom-video-wrapper {
         position: relative;
         width: 100%;
@@ -199,9 +168,7 @@
         z-index: 5;
     }
     .custom-video-wrapper:hover .video-controls,
-    .custom-video-wrapper:focus-within .video-controls {
-        opacity: 1;
-    }
+    .custom-video-wrapper:focus-within .video-controls { opacity: 1; }
     .video-controls button {
         background: none;
         border: none;
@@ -243,7 +210,6 @@
         min-width: 70px;
         text-align: center;
     }
-
     .text-content {
         padding: 2rem 1.5rem;
         display: flex;
@@ -275,9 +241,7 @@
         color: #6c6c70;
         font-weight: 400;
     }
-    body.dark .text-content p {
-        color: #b0b0b5;
-    }
+    body.dark .text-content p { color: #b0b0b5; }
     .text-content .small-badge {
         margin-top: 1.2rem;
         background: rgba(254,44,85,0.1);
@@ -288,7 +252,6 @@
         font-weight: 500;
         display: inline-block;
     }
-
     .card-label {
         padding: 0.7rem;
         background: var(--card-bg);
@@ -299,15 +262,13 @@
         border-top: 1px solid var(--card-border);
         font-weight: 500;
     }
-
-    /* Modal zoom */
     .zoom-modal {
         position: fixed;
         top: 0;
         left: 0;
         width: 100%;
         height: 100%;
-        background: rgba(0, 0, 0, 0.96);
+        background: rgba(0,0,0,0.96);
         backdrop-filter: blur(16px);
         display: flex;
         align-items: center;
@@ -342,9 +303,7 @@
         overflow: hidden;
         cursor: grab;
     }
-    .zoom-image-wrapper:active {
-        cursor: grabbing;
-    }
+    .zoom-image-wrapper:active { cursor: grabbing; }
     .zoom-image {
         max-width: 95vw;
         max-height: 95vh;
@@ -361,7 +320,7 @@
         position: absolute;
         top: 15px;
         right: 20px;
-        background: rgba(0, 0, 0, 0.6);
+        background: rgba(0,0,0,0.6);
         backdrop-filter: blur(8px);
         border: none;
         font-size: 1.2rem;
@@ -381,7 +340,7 @@
         bottom: 10px;
         left: 50%;
         transform: translateX(-50%);
-        background: rgba(0, 0, 0, 0.5);
+        background: rgba(0,0,0,0.5);
         backdrop-filter: blur(8px);
         padding: 5px 12px;
         border-radius: 20px;
@@ -393,8 +352,6 @@
         z-index: 2010;
         pointer-events: none;
     }
-
-    /* Footer original con video */
     footer {
         margin-top: 4rem;
         border-radius: 1.5rem;
@@ -429,7 +386,7 @@
         left: 0;
         width: 100%;
         height: 100%;
-        background: rgba(0, 0, 0, 0.4);
+        background: rgba(0,0,0,0.4);
         z-index: 2;
         pointer-events: none;
     }
@@ -443,7 +400,7 @@
         pointer-events: none;
     }
     .video-message span {
-        background: rgba(0, 0, 0, 0.6);
+        background: rgba(0,0,0,0.6);
         backdrop-filter: blur(8px);
         padding: 8px 20px;
         border-radius: 40px;
@@ -465,7 +422,7 @@
         flex-direction: column;
         justify-content: center;
         align-items: center;
-        background: linear-gradient(135deg, rgba(15, 23, 42, 0.85) 0%, rgba(30, 41, 59, 0.9) 100%);
+        background: linear-gradient(135deg, rgba(15,23,42,0.85) 0%, rgba(30,41,59,0.9) 100%);
         backdrop-filter: blur(12px);
         opacity: 0;
         visibility: hidden;
@@ -498,7 +455,7 @@
     .social-icon {
         width: 60px;
         height: 60px;
-        background: rgba(255, 255, 255, 0.95);
+        background: rgba(255,255,255,0.95);
         border-radius: 50%;
         display: flex;
         align-items: center;
@@ -507,15 +464,8 @@
         transition: 0.2s;
         box-shadow: 0 6px 16px rgba(0,0,0,0.15);
     }
-    .social-icon img {
-        width: 32px;
-        height: 32px;
-    }
-    .social-icon:hover {
-        transform: translateY(-5px) scale(1.05);
-    }
-
-    /* Footer flotante con controles */
+    .social-icon img { width: 32px; height: 32px; }
+    .social-icon:hover { transform: translateY(-5px) scale(1.05); }
     .floating-footer {
         position: fixed;
         bottom: 20px;
@@ -546,8 +496,6 @@
         background: var(--accent-color);
         color: white;
     }
-
-    /* Modal de historias (TikTok style) */
     .stories-modal {
         position: fixed;
         top: 0;
@@ -588,12 +536,8 @@
         transition: transform 0.3s ease-out;
         transform: translateY(100%);
     }
-    .story-slide.active {
-        transform: translateY(0);
-    }
-    .story-slide.prev {
-        transform: translateY(-100%);
-    }
+    .story-slide.active { transform: translateY(0); }
+    .story-slide.prev { transform: translateY(-100%); }
     .story-media {
         max-width: 100%;
         max-height: 100%;
@@ -663,13 +607,8 @@
         z-index: 4100;
         backdrop-filter: blur(4px);
     }
-    .story-prev {
-        left: 10px;
-    }
-    .story-next {
-        right: 10px;
-    }
-    /* Modal de texto completo con TTS */
+    .story-prev { left: 10px; }
+    .story-next { right: 10px; }
     .fulltext-modal {
         position: fixed;
         top: 0;
@@ -776,8 +715,6 @@
         font-size: 1rem;
         cursor: pointer;
     }
-
-    /* Banner de aviso para navegadores embebidos */
     .webview-banner {
         position: fixed;
         bottom: 20px;
@@ -829,8 +766,8 @@
         <span>Galería <a href="https://www.tiktok.com/@yeff_hur?_r=1&_t=ZS-95Af0DzE82q">Yeff_hur</a></span>
     </div>
     <div class="header-badge">
-        <span><i class="fas fa-hand-peace"></i> Algunos de mis chismes</span>
-        <span><i class="fas fa-ear-listen"></i> El texto lo puedes reproducir con voz de IA por si no quieres leer</span>
+        <span><i class="fas fa-hand-peace"></i> Chismes quibdoseños</span>
+        <span><i class="fas fa-ear-listen"></i> Texto a voz con resaltado</span>
     </div>
 </header>
 
@@ -838,7 +775,6 @@
     <div id="muroDinamico" class="gallery-wall"></div>
 </div>
 
-<!-- MODAL ZOOM -->
 <div id="zoomModal" class="zoom-modal">
     <button class="close-zoom" id="closeZoomBtn"><i class="fas fa-times"></i></button>
     <div class="zoom-container">
@@ -879,14 +815,12 @@
     </div>
 </footer>
 
-<!-- FOOTER FLOTANTE -->
 <div class="floating-footer">
     <div class="floating-btn" id="darkModeBtn" title="Modo oscuro/claro"><i class="fas fa-moon"></i></div>
     <div class="floating-btn" id="fullscreenBtn" title="Pantalla completa"><i class="fas fa-expand"></i></div>
     <div class="floating-btn" id="storiesBtn" title="Ver historias"><i class="fas fa-play-circle"></i></div>
 </div>
 
-<!-- MODAL DE HISTORIAS -->
 <div id="storiesModal" class="stories-modal">
     <div class="stories-container" id="storiesContainer"></div>
     <div class="stories-close" id="storiesClose"><i class="fas fa-times"></i></div>
@@ -895,7 +829,6 @@
     <div class="story-nav story-next" id="storyNext"><i class="fas fa-chevron-right"></i></div>
 </div>
 
-<!-- MODAL DE TEXTO COMPLETO CON TTS -->
 <div id="fulltextModal" class="fulltext-modal">
     <div class="fulltext-container">
         <div class="fulltext-close" id="fulltextClose"><i class="fas fa-times"></i></div>
@@ -914,7 +847,6 @@
 </div>
 
 <script>
-    // ====================== PREVENCIÓN DE CAPTURAS Y DESCARGAS ======================
     (function preventScreenshotsAndDownloads() {
         document.addEventListener('contextmenu', (e) => { e.preventDefault(); return false; });
         document.querySelectorAll('img, video').forEach(el => {
@@ -940,7 +872,6 @@
         });
     })();
 
-    // ====================== LISTA DE ARCHIVOS SIN DUPLICADOS ======================
     const listaOriginal = [
         "38.mp4", "58.mp4", "60.mp4", "63.mp4", "68.mp4",
         "1.jpeg", "2.jpeg", "3.jpeg",
@@ -963,7 +894,6 @@
     function buildGalleryPath(src) { return galleryPathPrefix ? `${galleryPathPrefix}/${src}` : src; }
     function encodeGalleryUrl(src) { return src.split('/').map(seg => encodeURIComponent(seg)).join('/'); }
 
-    // ====================== HISTORIAS CORREGIDAS (ortografía, tildes y puntuación) ======================
     const textBlocks = [
         { 
             title: "Arrunchis: el malentendido más mk", 
@@ -1019,8 +949,7 @@ Mira, pues, como es la cosa, mrk. Yo estaba donde una amiga, cierto, pero yo ya 
         setTimeout(() => msgDiv.remove(), duration);
     }
 
-    // ====================== REPRODUCTOR PERSONALIZADO ======================
-    function createCustomVideoPlayer(videoSrc, altText) {
+    function createCustomVideoPlayer(videoSrc) {
         const wrapper = document.createElement('div');
         wrapper.className = 'custom-video-wrapper';
         const video = document.createElement('video');
@@ -1094,7 +1023,6 @@ Mira, pues, como es la cosa, mrk. Yo estaba donde una amiga, cierto, pero yo ya 
         return wrapper;
     }
 
-    // ====================== CONSTRUCCIÓN DEL MURO ======================
     const muroDiv = document.getElementById("muroDinamico");
     function buildWall() {
         muroDiv.innerHTML = "";
@@ -1125,38 +1053,34 @@ Mira, pues, como es la cosa, mrk. Yo estaba donde una amiga, cierto, pero yo ya 
                 imgElem.loading = "lazy";
                 imgElem.onerror = () => { imgElem.src = "27.jpeg"; };
                 card.appendChild(imgElem);
+                // CORRECCIÓN: usar el src de la imagen que ya está cargada
                 card.addEventListener("click", (e) => {
                     e.stopPropagation();
-                    const baseName = getFileName(imgUrl);
+                    const currentSrc = imgElem.src; // URL ya codificada y resuelta
+                    const baseName = getFileName(currentSrc);
                     const desc = imageDescriptions[baseName] || defaultImageDesc;
-                    openZoomModal(imgUrl, desc);
+                    openZoomModal(currentSrc, desc);
                 });
             }
             else if (item.kind === "video") {
-                const videoPlayer = createCustomVideoPlayer(item.data.url, item.data.alt);
+                const videoPlayer = createCustomVideoPlayer(item.data.url);
                 card.appendChild(videoPlayer);
             }
             muroDiv.appendChild(card);
         });
     }
 
-    // ====================== MODAL ZOOM (corregido: muestra la imagen correcta) ======================
     const zoomModal = document.getElementById("zoomModal");
     const zoomImage = document.getElementById("zoomImage");
     const zoomImageWrapper = document.getElementById("zoomImageWrapper");
     const closeZoomBtn = document.getElementById("closeZoomBtn");
     let hammerZoom = null, swipeZoom = null;
+    
     function openZoomModal(imgSrc, description) {
-        // Construir la URL correcta de la imagen
-        let srcToUse = imgSrc;
-        try {
-            const url = new URL(imgSrc, window.location.href);
-            if (url.origin === window.location.origin) srcToUse = url.pathname.replace(/^\//, '');
-        } catch(e) {}
-        const encodedSrc = /^(https?:)?\/\//i.test(srcToUse) ? srcToUse : encodeGalleryUrl(srcToUse);
+        // imgSrc ya debería ser una URL válida (absoluta o relativa)
         zoomImage.style.transform = "scale(1)";
         zoomImage.onerror = () => { zoomImage.src = "27.jpeg"; };
-        zoomImage.src = encodedSrc;
+        zoomImage.src = imgSrc;
         zoomModal.classList.add("active");
         if (hammerZoom) hammerZoom.destroy();
         const mc = new Hammer.Manager(zoomImage);
@@ -1183,7 +1107,6 @@ Mira, pues, como es la cosa, mrk. Yo estaba donde una amiga, cierto, pero yo ya 
     closeZoomBtn.addEventListener("click", closeZoom);
     document.querySelector('.logo-area .page-logo')?.addEventListener('click', (e) => { e.preventDefault(); openZoomModal("27.jpeg", "Logo Yeff_hur"); });
 
-    // ====================== VIDEO FOOTER ======================
     const footerVideo = document.getElementById("footerVideo");
     const contactDiv = document.getElementById("contactButtons");
     const videoMsg = document.getElementById("videoMessage");
@@ -1196,7 +1119,6 @@ Mira, pues, como es la cosa, mrk. Yo estaba donde una amiga, cierto, pero yo ya 
     document.getElementById("phoneNumberBtn")?.addEventListener("click", () => window.open("https://wa.me/573126267355", "_blank"));
     document.querySelectorAll(".social-icon").forEach(icon => { icon.addEventListener("click", (e) => { e.stopPropagation(); const link = icon.getAttribute("data-link"); if (link) window.open(link, "_blank"); }); });
 
-    // ====================== CONTROLES FLOTANTES ======================
     const darkModeBtn = document.getElementById("darkModeBtn");
     darkModeBtn.addEventListener("click", () => {
         document.body.classList.toggle("dark");
@@ -1221,19 +1143,18 @@ Mira, pues, como es la cosa, mrk. Yo estaba donde una amiga, cierto, pero yo ya 
         fullscreenBtn.innerHTML = document.fullscreenElement ? '<i class="fas fa-compress"></i>' : '<i class="fas fa-expand"></i>';
     });
 
-    // ====================== MODAL DE HISTORIAS (con pausa/reanudación correcta y navegación vertical) ======================
-    const storiesModal = document.getElementById("storiesModal");
+    // Stories
+    const storiesModalElem = document.getElementById("storiesModal");
     const storiesContainer = document.getElementById("storiesContainer");
-    const storiesClose = document.getElementById("storiesClose");
-    const storiesCounter = document.getElementById("storiesCounter");
-    const storyPrev = document.getElementById("storyPrev");
-    const storyNext = document.getElementById("storyNext");
+    const storiesCloseBtn = document.getElementById("storiesClose");
+    const storiesCounterSpan = document.getElementById("storiesCounter");
+    const storyPrevBtn = document.getElementById("storyPrev");
+    const storyNextBtn = document.getElementById("storyNext");
     let storiesItems = [];
     let currentStoryIndex = 0;
     let activeVideo = null;
     let storySwipeClose = null;
 
-    // Función para crear controles de video reutilizable (para historias)
     function attachVideoControls(video, wrapper, controlsDiv) {
         const playBtn = controlsDiv.querySelector(".play-pause-btn");
         const progressBar = controlsDiv.querySelector(".video-progress");
@@ -1245,13 +1166,8 @@ Mira, pues, como es la cosa, mrk. Yo estaba donde una amiga, cierto, pero yo ya 
         
         function updatePlayBtn() { playBtn.innerHTML = isPlaying ? '<i class="fas fa-pause"></i>' : '<i class="fas fa-play"></i>'; }
         function togglePlay() {
-            if (video.paused) { 
-                video.play().catch(e=>console.log); 
-                isPlaying = true; 
-            } else { 
-                video.pause(); 
-                isPlaying = false; 
-            }
+            if (video.paused) { video.play().catch(e=>console.log); isPlaying = true; } 
+            else { video.pause(); isPlaying = false; }
             updatePlayBtn();
         }
         video.addEventListener("play", () => { isPlaying = true; updatePlayBtn(); });
@@ -1364,25 +1280,18 @@ Mira, pues, como es la cosa, mrk. Yo estaba donde una amiga, cierto, pero yo ya 
         updateStoriesCounter();
     }
 
-    function updateStoriesCounter() { storiesCounter.innerText = `${currentStoryIndex+1} / ${storiesItems.length}`; }
+    function updateStoriesCounter() { storiesCounterSpan.innerText = `${currentStoryIndex+1} / ${storiesItems.length}`; }
     function showStory(index) {
         if (index < 0) index = 0;
         if (index >= storiesItems.length) index = storiesItems.length - 1;
         const slides = document.querySelectorAll(".story-slide");
         if (slides.length === 0) return;
-        if (activeVideo) { 
-            activeVideo.pause(); 
-            activeVideo.currentTime = 0; 
-            activeVideo = null; 
-        }
+        if (activeVideo) { activeVideo.pause(); activeVideo.currentTime = 0; activeVideo = null; }
         slides.forEach((slide, i) => {
             slide.classList.remove("active", "prev");
             if (i === index) slide.classList.add("active");
             else if (i === index - 1) slide.classList.add("prev");
-            if (slide.videoElement) { 
-                slide.videoElement.pause(); 
-                slide.videoElement.currentTime = 0; 
-            }
+            if (slide.videoElement) { slide.videoElement.pause(); slide.videoElement.currentTime = 0; }
         });
         currentStoryIndex = index;
         updateStoriesCounter();
@@ -1397,11 +1306,11 @@ Mira, pues, como es la cosa, mrk. Yo estaba donde una amiga, cierto, pero yo ya 
     
     function openStories() {
         if (storiesItems.length === 0) buildStories();
-        storiesModal.classList.add("active");
+        storiesModalElem.classList.add("active");
         document.body.classList.add("modal-open");
         showStory(0);
         if (storySwipeClose) storySwipeClose.destroy();
-        const hammerManager = new Hammer.Manager(storiesModal);
+        const hammerManager = new Hammer.Manager(storiesModalElem);
         const swipeUp = new Hammer.Swipe({ direction: Hammer.DIRECTION_VERTICAL, threshold: 50 });
         hammerManager.add(swipeUp);
         hammerManager.on("swipeup", () => { nextStory(); });
@@ -1409,30 +1318,30 @@ Mira, pues, como es la cosa, mrk. Yo estaba donde una amiga, cierto, pero yo ya 
         storySwipeClose = hammerManager;
     }
     function closeStories() {
-        storiesModal.classList.remove("active");
+        storiesModalElem.classList.remove("active");
         document.body.classList.remove("modal-open");
         if (activeVideo) { activeVideo.pause(); activeVideo = null; }
         if (storySwipeClose) { storySwipeClose.destroy(); storySwipeClose = null; }
     }
-    storiesClose.addEventListener("click", closeStories);
-    storyPrev.addEventListener("click", prevStory);
-    storyNext.addEventListener("click", nextStory);
+    storiesCloseBtn.addEventListener("click", closeStories);
+    storyPrevBtn.addEventListener("click", prevStory);
+    storyNextBtn.addEventListener("click", nextStory);
     document.getElementById("storiesBtn").addEventListener("click", openStories);
 
-    // ====================== TEXTO A VOZ SIN RESALTADO, con reemplazo de "mrk" y eliminación de emojis ======================
-    const fulltextModal = document.getElementById("fulltextModal");
-    const fulltextTitle = document.getElementById("fulltextTitle");
-    const fulltextBody = document.getElementById("fulltextBody");
-    const fulltextClose = document.getElementById("fulltextClose");
-    const fulltextPrevBtn = document.getElementById("fulltextPrevBtn");
-    const fulltextNextBtn = document.getElementById("fulltextNextBtn");
-    const ttsPlayBtn = document.getElementById("ttsPlayBtn");
-    const ttsPauseBtn = document.getElementById("ttsPauseBtn");
-    const ttsStopBtn = document.getElementById("ttsStopBtn");
+    // TTS
+    const fulltextModalElem = document.getElementById("fulltextModal");
+    const fulltextTitleElem = document.getElementById("fulltextTitle");
+    const fulltextBodyElem = document.getElementById("fulltextBody");
+    const fulltextCloseBtn = document.getElementById("fulltextClose");
+    const fulltextPrevBtnElem = document.getElementById("fulltextPrevBtn");
+    const fulltextNextBtnElem = document.getElementById("fulltextNextBtn");
+    const ttsPlayBtnElem = document.getElementById("ttsPlayBtn");
+    const ttsPauseBtnElem = document.getElementById("ttsPauseBtn");
+    const ttsStopBtnElem = document.getElementById("ttsStopBtn");
     
     let currentTextIndex = 0;
     let currentUtterance = null;
-    let isPaused = false;
+    let isPausedFlag = false;
     
     function cleanTextForTTS(text) {
         let cleaned = text.replace(/\bmrk\b/gi, "marica");
@@ -1445,14 +1354,14 @@ Mira, pues, como es la cosa, mrk. Yo estaba donde una amiga, cierto, pero yo ya 
         stopTTS();
         currentTextIndex = index;
         updateFullTextModal();
-        fulltextModal.classList.add("active");
+        fulltextModalElem.classList.add("active");
         document.body.classList.add("modal-open");
     }
     
     function updateFullTextModal() {
         const txt = textBlocks[currentTextIndex];
-        fulltextTitle.innerText = txt.title;
-        fulltextBody.innerText = txt.desc;
+        fulltextTitleElem.innerText = txt.title;
+        fulltextBodyElem.innerText = txt.desc;
     }
     
     function startTTS() {
@@ -1473,27 +1382,27 @@ Mira, pues, como es la cosa, mrk. Yo estaba donde una amiga, cierto, pero yo ya 
         
         currentUtterance.onend = () => {
             currentUtterance = null;
-            isPaused = false;
+            isPausedFlag = false;
         };
         currentUtterance.onerror = () => {
             currentUtterance = null;
-            isPaused = false;
+            isPausedFlag = false;
         };
         speechSynthesis.speak(currentUtterance);
-        isPaused = false;
+        isPausedFlag = false;
     }
     
     function pauseTTS() {
         if (speechSynthesis.speaking && !speechSynthesis.paused) {
             speechSynthesis.pause();
-            isPaused = true;
+            isPausedFlag = true;
         }
     }
     
     function resumeTTS() {
         if (speechSynthesis.paused) {
             speechSynthesis.resume();
-            isPaused = false;
+            isPausedFlag = false;
         } else if (!speechSynthesis.speaking && currentUtterance) {
             startTTS();
         }
@@ -1504,18 +1413,18 @@ Mira, pues, como es la cosa, mrk. Yo estaba donde una amiga, cierto, pero yo ya 
             speechSynthesis.cancel();
         }
         currentUtterance = null;
-        isPaused = false;
+        isPausedFlag = false;
     }
     
-    ttsPlayBtn.addEventListener("click", () => {
+    ttsPlayBtnElem.addEventListener("click", () => {
         if (speechSynthesis.paused) {
             resumeTTS();
         } else {
             startTTS();
         }
     });
-    ttsPauseBtn.addEventListener("click", pauseTTS);
-    ttsStopBtn.addEventListener("click", stopTTS);
+    ttsPauseBtnElem.addEventListener("click", pauseTTS);
+    ttsStopBtnElem.addEventListener("click", stopTTS);
     
     function nextFullText() {
         if (currentTextIndex + 1 < textBlocks.length) {
@@ -1535,32 +1444,29 @@ Mira, pues, como es la cosa, mrk. Yo estaba donde una amiga, cierto, pero yo ya 
             showFloatingMessage("Primer chisme, no hay antes");
         }
     }
-    fulltextClose.addEventListener("click", () => { stopTTS(); fulltextModal.classList.remove("active"); document.body.classList.remove("modal-open"); });
-    fulltextPrevBtn.addEventListener("click", prevFullText);
-    fulltextNextBtn.addEventListener("click", nextFullText);
+    fulltextCloseBtn.addEventListener("click", () => { stopTTS(); fulltextModalElem.classList.remove("active"); document.body.classList.remove("modal-open"); });
+    fulltextPrevBtnElem.addEventListener("click", prevFullText);
+    fulltextNextBtnElem.addEventListener("click", nextFullText);
     
     let textSwipeClose = null;
     function initTextSwipe() {
         if (textSwipeClose) textSwipeClose.destroy();
-        const hammer = new Hammer.Manager(fulltextModal);
+        const hammer = new Hammer.Manager(fulltextModalElem);
         const swipeDown = new Hammer.Swipe({ direction: Hammer.DIRECTION_VERTICAL, threshold: 50 });
         hammer.add(swipeDown);
-        hammer.on("swipedown", () => { stopTTS(); fulltextModal.classList.remove("active"); document.body.classList.remove("modal-open"); });
+        hammer.on("swipedown", () => { stopTTS(); fulltextModalElem.classList.remove("active"); document.body.classList.remove("modal-open"); });
         textSwipeClose = hammer;
     }
     initTextSwipe();
     
-    // Precargar voces
     speechSynthesis.getVoices();
     
-    // ====================== DETECCIÓN DE NAVEGADOR EMBEBIDO (TikTok, Instagram, etc.) ======================
     function isEmbeddedBrowser() {
         const ua = navigator.userAgent.toLowerCase();
         const isTikTok = ua.includes('tiktok');
         const isInstagram = ua.includes('instagram');
         const isFacebook = ua.includes('fb') || ua.includes('fban');
         const isTwitter = ua.includes('twitter');
-        // También detectar WebView genérico
         const isWebView = (window.navigator.standalone === false) || (window.navigator.userAgent.includes('wv'));
         return isTikTok || isInstagram || isFacebook || isTwitter || isWebView;
     }
@@ -1576,7 +1482,6 @@ Mira, pues, como es la cosa, mrk. Yo estaba donde una amiga, cierto, pero yo ya 
         document.getElementById('closeBannerBtn').addEventListener('click', () => {
             banner.remove();
         });
-        // Auto cerrar después de 10 segundos
         setTimeout(() => {
             if (banner.parentNode) banner.remove();
         }, 10000);
@@ -1586,7 +1491,6 @@ Mira, pues, como es la cosa, mrk. Yo estaba donde una amiga, cierto, pero yo ya 
         showWebviewBanner();
     }
     
-    // ====================== SALUDO DINÁMICO (tarde/noche) ======================
     function showWelcomeMessage() {
         const now = new Date();
         const hours = now.getHours();
@@ -1594,7 +1498,6 @@ Mira, pues, como es la cosa, mrk. Yo estaba donde una amiga, cierto, pero yo ya 
         showFloatingMessage(`🛡️ Protección activa | ${normalImages.length} archivos únicos | 2 chismes con voz | Buenas ${saludo}`);
     }
     
-    // ====================== INICIALIZACIÓN ======================
     populateMuroItems();
     muroItems = shuffleArray(muroItems);
     buildWall();
